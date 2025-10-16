@@ -12,7 +12,7 @@ export default function PetList ()
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('http://localhost:3000/pets/ViewPet');
+        const response = await fetch('http://localhost:3000/pets/view1');
         const data = await response.json();
         setDataList(data);
       } catch (error) {

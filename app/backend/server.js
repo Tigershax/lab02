@@ -33,7 +33,7 @@ app.use(express.json());
 app.use(cors());
 
 // Route: GET การดึงข้อมูลสัตว์เลี้ยงทั้งหมด
-app.get('/pets', (req, res) => {
+app.get('/pets/vivw1', (req, res) => {
     const data = readData();
     res.json(data);
 });
@@ -52,7 +52,7 @@ app.get('/pets/:id', (req, res) => {
 });
 
 // Route: POST การรับข้อมูลจากฟอร์มและเพิ่มรายการสัตว์เลี้ยงใหม่
-app.post('/pets', (req, res) => {
+app.post('/pets/insert', (req, res) => {
     const newData = req.body;
     const data = readData();
 

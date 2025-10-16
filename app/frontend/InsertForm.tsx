@@ -26,7 +26,7 @@ const [formData, setFormData] = useState({
     setMessage('กำลังเพิ่มข้อมูลสัตว์เลี้ยง...');
    
     try {
-      const response = await fetch('http://localhost:3000/pets/Pets', {
+      const response = await fetch('http://localhost:3000/pets/insert', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
