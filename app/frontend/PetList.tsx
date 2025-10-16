@@ -2,33 +2,33 @@ import PetFooter from "../components/footer";
 import PetMenu from "../components/menu";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from "react-router";
-
+ 
 export default function PetList ()
 {
   const [dataList, setDataList] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-
+ 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = .......... fetch('..........');
+        const response = await fetch('http://localhost:3000/pets/ViewPet');
         const data = await response.json();
-        setDataList(..........);
+        setDataList(data);
       } catch (error) {
         console.error('Error fetching data:', error);
       } finally {
         setLoading(false);
       }
     };
-
-    ..........();
+ 
+    fetchData();
   }, []);
-
+ 
   if (loading) {
     return <p className="text-center">กำลังโหลดข้อมูล...</p>;
   }
-
+ 
   return (
     <>
       <div className="min-h-screen bg-gray-100 p-8">
@@ -46,13 +46,13 @@ export default function PetList ()
                 </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                {__________.map((item) => (
+                {dataList.map((item) => (
                 <tr key={item.petId}>
-                  <td className="px-6 py-4 whitespace-nowrap">{..........}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{..........}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{..........}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">{item.petId}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">{item.petName}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">{item.ownerName}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                  <Link to={`/app/petview/..........`} className="text-indigo-600 hover:text-indigo-900 font-semibold">
+                  <Link to={`/app/petView/${item.petId}`} className="text-indigo-600 hover:text-indigo-900 font-semibold">
                         รายละเอียด
                    </Link>
                   </td>
@@ -65,7 +65,7 @@ export default function PetList ()
             <Link to="/" className="text-orange-600 hover:text-orange-900 font-semibold">ย้อนกลับ</Link>
           </div>
         </div>
-        <PetFooter stdname=".........." fburl=".........." />
+        <PetFooter stdname="sakda Ps" fburl="https://www.facebook.com/share/17G9rnXzzq/" />
       </div>
     </>
   );
